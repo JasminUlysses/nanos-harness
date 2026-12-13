@@ -2,33 +2,39 @@
 
 <p align="center"><strong>在手机上跑 GPT-OSS-20B，在 16 GB 笔记本上跑 Qwen4-35B-A3B。</strong></p>
 <p align="center">项目作者 <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a> · r88 Preview 1</p>
-<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases">版本发布</a> · <a href="evidence/devices.md">双端实测</a> · <a href="evidence/README.md">实验方法</a> · <a href="evidence/recompute.py">复算脚本</a></p>
+<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">下载预览版</a> · <a href="evidence/devices.md">双端实测</a> · <a href="evidence/README.md">实验方法</a> · <a href="evidence/recompute.py">复算脚本</a></p>
 
 Nanos 让你用自己的设备运行 AI 助手。把文件放进工作区，就能让它查日志、核对原文、提出修改建议。选用本地模型时，推理无需第三方 API。
 
 <p align="center"><img src="assets/windows.png" width="74%" alt="Windows 新对话界面"> <img src="assets/android.png" width="21%" alt="Android 新对话界面"></p>
 
-## 在手机上用 GPT-OSS-20B 工作
+## 在手机上跑 20B，内存能省到哪一步？
 
-在兼容的 ARM64 手机上，从模型中心下载约 11.28 GiB 的 MXFP4 权重，就能独立运行 GPT-OSS-20B。专用引擎按需载入专家，提前读取下一层可能用到的权重，追问时复用已有上下文。
+Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一道短题，推理进程峰值只有 **902.7 MiB** 时，生成的 16 个词元与峰值 4,431.7 MiB 的那次逐个相同。另一次输入 3,880 个词元，接近 4K 上下文上限，峰值约 **1.63 GiB**。[查看手机实测](evidence/devices.md#android-20b)
 
-在 Pixel 10 Pro 的一次本地生成中，**推理进程的峰值内存约为 4.15 GiB**，另需为系统和应用留出内存。[查看手机实测](evidence/devices.md#android-20b)
+内存紧时，引擎把输出矩阵分块读取，只缓存少量专家。哪个专家先读完就先算，最后仍按模型指定的顺序求和。两档的解码速度分别为 1.02 和 3.17 词元/秒。以上是早期原生引擎的进程数据，系统和应用另占内存。
 
-## 让比内存大的模型跑起来
+## 让 16 GB 笔记本跑起 32.77 GiB 的模型
 
-在一台 16 GB 笔记本上，Nanos 跑通了权重达 **32.77 GiB** 的 Qwen4-35B-A3B。导入兼容的 MoE 模型时，Nanos 会识别 GGUF 分片和张量布局，自动安排专家读取与缓存。换模型无需逐个改代码。
+导入兼容的混合专家模型（MoE）时，Nanos 识别 GGUF 分片和张量布局，按设备余量安排读取和缓存。用户换模型无需逐个改代码。下图是 Qwen4-35B-A3B 的实测配置。
 
 ![实测笔记本有 15.22 GiB 物理内存，两个模型分片共 32.77 GiB。每个参与计算的 MoE 层每次选 256 个专家中的 8 个，亮点仅示意数量。](assets/experts-zh.svg)
 
-模型决定用哪些专家，Nanos 决定把权重放在哪里。Windows 端能同时估算多达六种缓存容量的收益，也能让闲置的 NVIDIA 显存暂存被换出的专家，命中后交回 CPU 计算。
+**整体提速。** 在同一台笔记本上，联合调整内存池、线程、批量、读页和显存缓存后，五组短测的解码速度提升中位数为 **55%**，请求耗时下降 **27%**。这组对照使用固定配置，动态扩容另行验证。[查看实验方法](evidence/README.md)
 
-在同一台电脑的五组短测中，联合调整缓存、线程和读页策略后，相比标准配置，**生成速度提升中位数为 55%，请求耗时下降 27%**，代价是使用更多内存。[查看对照配置和 32 组配对数据](evidence/README.md)
+## Nanos 做了哪些不同的设计？
+
+**用显存缓存 CPU 刚换出的专家。** Windows 将内存里刚换出的专家权重暂存到 NVIDIA 显存。下一次命中，权重回到内存，仍由 CPU 计算。只切换这一层缓存，六组短测中解码阶段的文件读取量下降了 **31.87%**（配对中位数）。[看数据怎样流动](evidence/README.md#vram)
+
+**实测提速，再决定是否保留额外内存。** Nanos 用同一串访问记录估算最多六种缓存容量的收益，无需复制六份权重。有可用内存、生成又确实被读取拖慢时，才试着扩容。实测提速不够或最慢一段拖得太久，就退回原档。[看扩容与回退规则](evidence/README.md#growth)
+
+**给工具调用留下三个恢复点。** 手机上的 GPT-OSS 引擎可在固定指令、用户问题和稳定的工具历史之后分别保存状态。中途取消后，即使最后一段作废，早先的计算仍能用。一次实测中，下一轮 **437 个输入词元中复用了 421 个**。[看恢复记录](evidence/devices.md#checkpoints)
 
 ## 阅读蜂群 · 实验性
 
 两项任务都叫 `refresh`，其中一项先报告成功，后来却超时了。让手机读一份长日志，它能找出两项任务各自的结局吗？
 
-Nanos 让同一个小模型轮流读相互重叠的片段，将每四份笔记合并一层。追问时复用索引，按任务编号取回原文，对照早期记录和最后一次回执。负责阅读的工人只能读，不能执行命令。
+同一个小模型轮流读相互重叠的片段，每四份笔记合并一层。笔记只用来找位置。追问时，Nanos 复用索引，按编号取回原句，对照早期记录和最后一次回执，并标出还没读到的部分。阅读工人没有执行命令的权限。
 
 在 Pixel 10 Pro 的 Gemini Nano 实测中，蜂群找回了 **A7 超时、B8 正常退出**。这次追问从 19 次调用缩减到 6 次，耗时从 10.70 秒降至 5.96 秒。首次建索引需要额外时间。[查看完整过程](evidence/devices.md#reading-swarm)
 
@@ -39,7 +45,7 @@ Nanos 让同一个小模型轮流读相互重叠的片段，将每四份笔记�
 
 ## 开始使用
 
-Windows x64 ZIP 和 Android APK 在 [GitHub Releases](https://github.com/JasminUlysses/nanos-harness/releases) 分发。Windows 解压后打开 `Nanos.exe`。两端都可以在模型中心选择模型，在**设置 → 外观与动效**切换简体中文和英文。
+从 [r88 预发布页](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1) 下载 Windows x64 ZIP 或 Android APK。Windows 解压后打开 `Nanos.exe`。在兼容的 ARM64 手机上，可以从模型中心下载 GPT-OSS-20B，直接使用手机工作。两端均可在**设置 → 外观与动效**切换语言。
 
 模型权重另行获取。借用电脑时，获准内容会发给配对设备。使用外部 API 时，服务商会收到相应输入。发送上下文可能包含历史、附件和工具结果。下载、搜索和联网工具也会访问网络。
 

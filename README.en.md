@@ -2,33 +2,39 @@
 
 <p align="center"><strong>Run GPT-OSS-20B on a phone and Qwen4-35B-A3B on a 16 GB laptop.</strong></p>
 <p align="center">Created by <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a> · r88 Preview 1</p>
-<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases">Releases</a> · <a href="evidence/devices.md">Device trials</a> · <a href="evidence/README.md">Methods</a> · <a href="evidence/recompute.py">Analysis script</a></p>
+<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Download preview</a> · <a href="evidence/devices.md">Device trials</a> · <a href="evidence/README.md">Methods</a> · <a href="evidence/recompute.py">Analysis script</a></p>
 
 Nanos is a local AI assistant for Windows and Android. Give it a workspace to investigate logs, check source passages or draft edits for review. With local model weights and files, inference needs no third-party API.
 
 <p align="center"><img src="assets/windows-en.png" width="74%" alt="Windows new conversation screen"> <img src="assets/android-en.png" width="21%" alt="Android new conversation screen"></p>
 
-## Put GPT-OSS-20B to work on a phone
+## How little memory can a phone use to run a 20B model?
 
-On a compatible ARM64 phone, download the 11.28 GiB MXFP4 weights from Model Center. The phone can then run GPT-OSS-20B on its own. A dedicated engine loads experts on demand, prefetches likely candidates for the next layer and reuses context across turns.
+A Pixel 10 Pro read **11.28 GiB** of GPT-OSS-20B weights from local flash. On one short prompt, the inference process peaked at **902.7 MiB** and generated the same 16 token IDs as a run that peaked at 4,431.7 MiB. A separate 3,880-token prompt nearly filled the 4K window with a peak of **1.63 GiB**. [See the phone measurements](evidence/devices.md#android-20b).
 
-In one Pixel 10 Pro run, **the inference process peaked at 4.15 GiB of resident memory**. The app and operating system need additional memory. [See the phone measurements](evidence/devices.md#android-20b).
+With little RAM, the engine streams the output matrix in blocks and keeps only a few experts. It computes whichever expert arrives first, then sums the results in router order. More RAM raised decoding from 1.02 to 3.17 tokens/s on that prompt. These figures cover the early native engine process. The app and OS need additional memory.
 
-## Run a model larger than RAM
+## Run a 32.77 GiB model on a 16 GB laptop
 
-A 16 GB laptop ran Qwen4-35B-A3B with **32.77 GiB of weights**. When you import a compatible mixture-of-experts (MoE) model, Nanos inspects the GGUF shards and tensor layout to plan reads and caching. You can switch models without writing model-specific code.
+When you import a compatible mixture-of-experts (MoE) model, Nanos inspects its GGUF shards and tensor layout to plan reads and caching around the available memory. Switching supported models takes no user-written code. This is the Qwen4-35B-A3B configuration we measured.
 
 ![The laptop had 15.22 GiB of physical RAM. The two GGUF shards totalled 32.77 GiB. Each participating MoE layer selects eight of 256 experts per token. Dots illustrate counts only.](assets/experts-en.svg)
 
-The model picks the experts. Nanos decides where to keep their weights. On Windows, it can estimate the benefit of up to six cache sizes at once. It can also park evicted experts in spare NVIDIA VRAM and return them to the CPU for computation on a hit.
+On the same laptop, tuning the host pool, threads, batch size, read policy and VRAM together yielded **55% faster decoding** and **27% less request time** at the median across five short paired trials. Those trials used fixed settings. Adaptive growth was evaluated separately. [See the methods](evidence/README.md).
 
-Across five short paired trials on the same laptop, tuning the cache, threads and read policy together yielded **55% faster decoding and 27% less request time** at the median, using more memory than the standard configuration. [Inspect the settings and all 32 pairs](evidence/README.md).
+## Three design choices in Nanos
+
+**Let the CPU borrow idle VRAM.** On Windows, Nanos can move expert weights evicted from RAM to spare NVIDIA memory. On a hit, the weights return to RAM and the CPU runs the same operation. Enabling this tier alone reduced file bytes read during decoding by **31.87%** at the median across six short pairs. [Trace a cache hit](evidence/README.md#vram).
+
+**Make extra RAM earn its place.** Nanos estimates misses at up to six cache sizes from one stream of accesses, without copying the weights. When memory permits and reads are slowing generation, it can try a larger pool. It shrinks back if the speed gain is too small or the slowest interval gets too long. [See the decision rule](evidence/README.md#growth).
+
+**Keep three places to resume a tool call.** The Android GPT-OSS engine can save state after the fixed instructions, the user request and the stable tool history. After a cancellation, a follow-up reused **421 of 437 input tokens**. [Inspect the checkpoint experiment](evidence/devices.md#checkpoints).
 
 ## Experimental reading swarm
 
 Two jobs in a log share the name `refresh`. One reports success before timing out. Can a small model on a phone tell how each job ended?
 
-One model reads overlapping passages in sequence and groups up to four notes at each level. Follow-up questions reuse the index. Nanos retrieves the original lines by job ID and compares earlier events with the final receipt. The readers have no permission to run commands.
+One small model reads overlapping passages in sequence and groups up to four notes at each level. The notes point back to the source. A follow-up reuses the index, retrieves the original lines by job ID, checks the last receipt against earlier events and flags unread ranges. Readers cannot execute commands.
 
 In a Gemini Nano trial on a Pixel 10 Pro, the swarm identified **A7's timeout and B8's normal exit**. The follow-up took 6 calls and 5.96 seconds, down from 19 calls and 10.70 seconds with direct reading. The initial index took extra time to build. [See the full comparison](evidence/devices.md#reading-swarm).
 
@@ -39,7 +45,7 @@ In a Gemini Nano trial on a Pixel 10 Pro, the swarm identified **A7's timeout an
 
 ## Get started
 
-Choose the Windows x64 ZIP or Android APK under [GitHub Releases](https://github.com/JasminUlysses/nanos-harness/releases). On Windows, extract the folder and open `Nanos.exe`. On either platform, choose a model in Model Center and switch between English and Simplified Chinese under **Settings → Appearance & motion**.
+Choose the Windows x64 ZIP or Android APK on the [r88 preview page](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1). On Windows, extract the folder and open `Nanos.exe`. On a compatible ARM64 phone, download GPT-OSS-20B from Model Center to work locally. Switch languages under **Settings → Appearance & motion**.
 
 Model weights are separate downloads. Borrowing a model sends authorized content to the paired host. External APIs receive the inputs routed to them. Shared context can include history, attachments and tool results. Downloads, search and online tools may also use the network.
 

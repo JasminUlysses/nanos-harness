@@ -8,6 +8,28 @@
 
 The Windows machine used a Ryzen 9 8940HX, 15.22 GiB of RAM and an RTX 5070 Laptop GPU with 8 GB of VRAM. The two Qwen4-35B-A3B UD-Q4_K_M GGUF shards totalled 35,184,587,040 bytes. Nanos added a native pager to the [llama.cpp codebase](https://github.com/ggml-org/llama.cpp/tree/88405c1afe4557e6e90e078650d94d61a3a568aa). The paired results compare Nanos configurations on this machine.
 
+<a id="vram"></a>
+
+## Which processor handles a cache hit?
+
+Windows keeps the CPU operator fixed. On eviction from the host pool, eligible weight slices can enter a bounded upload queue. A later request consumes the VRAM entry, copies the bytes back to RAM and runs the CPU operator. A miss goes to the GGUF file. This direction differs from [Tideway](https://arxiv.org/html/2611.14848v1), which preserves selected GPU evictions in RAM, and the [llama.cpp GPU cache](https://github.com/ggml-org/llama.cpp/blob/88405c1afe4557e6e90e078650d94d61a3a568aa/docs/moe-cache.md), which can execute hits on the device.
+
+The six `88-vram` pairs isolate the transfer path. The paired median fell 31.87% for file bytes read during decode and rose 3.77% for decode throughput. These counters measure requested file reads. They do not measure physical SSD traffic.
+
+<a id="growth"></a>
+
+## When does a larger cache get to stay?
+
+[Cache simulation](https://www.usenix.org/conference/atc17/technical-sessions/presentation/waldspurger), [expert trace replay](https://github.com/Helldez/BigMoeOnEdge/blob/main/docs/cache-sizing.md) and [elastic expert memory](https://arxiv.org/abs/2608.16157) have precedents. Nanos connects a byte estimate to an admission decision and then times the result.
+
+1. Track keys, sizes and recency for up to six capacities, without duplicating weights. Compare predicted file bytes missed every four decode steps.
+2. A growth trial needs a stable choice, at least 10% estimated savings, exposed waits above 10% of the window and enough work and memory to cover the cost. The start must be below the ceiling.
+3. After four qualifying windows at the new target, the mean duration must beat the smoothed baseline by more than 3%. The worst window must stay within 110% of the baseline worst. Failure sends the target back to the starting pool and freezes further growth. Pressure can veto the trial separately.
+
+An earlier r86 record observed a move from 1,536 to 1,664 MiB and back. The five `88-package` pairs below measure a fixed configuration with adaptive growth off. The SHA-256 of the internal r86 acceptance record is `c72a81b769e0d11fac17aeb772da00f72ce101ca224c8b9cdbd9cfff63aa70c4`.
+
+[Android checkpoint and memory measurements](devices.md#checkpoints) cover the phone's separate execution path.
+
 ## Two different questions
 
 The r88 fixed trials used an 8,192-token window, one sequence, four readers, 12 prefill threads, temperature zero and seed 100. Online adaptation was disabled. Processes were restarted between runs and the OS file cache was left intact. Both arms used CPU computation.
