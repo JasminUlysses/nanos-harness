@@ -2,7 +2,7 @@
 
 <p align="center"><strong>在手机上跑 GPT-OSS-20B，在 16 GB 笔记本上跑 Qwen4-35B-A3B。</strong></p>
 <p align="center">项目作者 <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a> · r88 Preview 1</p>
-<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">下载预览版</a> · <a href="evidence/devices.md">双端实测</a> · <a href="evidence/README.md">实验方法</a> · <a href="evidence/recompute.py">复算脚本</a></p>
+<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">下载预览版</a> · <a href="https://zenodo.org/records/25162382">英文技术报告</a> · <a href="evidence/devices.md">双端实测</a> · <a href="evidence/README.md">实验方法</a> · <a href="evidence/recompute.py">复算脚本</a></p>
 
 Nanos 让你用自己的设备运行 AI 助手。把文件放进工作区，就能让它查日志、核对原文、提出修改建议。选用本地模型时，推理无需第三方 API。
 
@@ -54,3 +54,7 @@ Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一
 ## 作者贡献
 
 **JasminUlysses** 发起了 Nanos Harness，提出让兼容的 MoE 模型自动适配设备，制定了按生成速度和系统余量调整缓存的标准，并参与双端实机验收。AI 编程工具协助了实现、调试、实验分析和文档撰写。
+
+## 引用技术报告
+
+JasminUlysses. (2026). *Nanos Harness - Expert paging and evidence reuse on personal devices* (Version 1.1). Zenodo. [https://doi.org/10.5281/zenodo.25162382](https://doi.org/10.5281/zenodo.25162382)
