@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="252" viewBox="0 0 1040 252" role="img" aria-labelledby="title desc">
+  <title id="title">Windows 笔记本上的 Qwen4-35B-A3B</title>
+  <desc id="desc">模型文件 32.77 GiB，物理内存 15.22 GiB。每个参与计算的 MoE 层每次为一个词元选择 256 个专家中的 8 个。亮点只示意数量。</desc>
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="3.6" fill="#534b63"/>
+    </pattern>
+  </defs>
+  <rect width="1040" height="252" rx="27" fill="#211d2a"/>
+  <g font-family="Segoe UI, system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+    <g fill="#eae4f4" font-size="21" font-weight="500">
+      <text x="37" y="58">GGUF 权重 · 两个分片</text>
+      <text x="37" y="154">笔记本物理内存</text>
+    </g>
+    <g text-anchor="end" font-size="25" font-weight="650">
+      <text x="517" y="58" fill="#dac3ff">32.77 GiB</text>
+      <text x="517" y="154" fill="#a4e0ff">15.22 GiB</text>
+    </g>
+    <rect x="37" y="75" width="480" height="33" rx="16.5" fill="#ceb5ff"/>
+    <rect x="37" y="171" width="480" height="33" rx="16.5" fill="#373144"/>
+    <rect x="37" y="171" width="222.94" height="33" rx="16.5" fill="#a4e0ff"/>
+    <path d="M558 36v180" stroke="#494057" stroke-width="1.5"/>
+    <text x="599" y="71" font-size="21" font-weight="500" fill="#eae4f4">每层选中的专家</text>
+    <text x="595" y="152" font-size="78" font-weight="650" fill="#94efc8">8<tspan font-weight="500" fill="#c2b9cf" font-size="39"> / 256</tspan></text>
+    <text x="599" y="200" font-size="18" fill="#c3b9d1">每生成一个词元</text>
+  </g>
+  <g transform="translate(813,30)">
+    <rect width="192" height="192" fill="url(#grid)"/>
+    <g fill="#94efc8">
+      <circle cx="30" cy="30" r="5.4"/>
+      <circle cx="102" cy="18" r="5.4"/>
+      <circle cx="150" cy="54" r="5.4"/>
+      <circle cx="78" cy="78" r="5.4"/>
+      <circle cx="30" cy="126" r="5.4"/>
+      <circle cx="126" cy="126" r="5.4"/>
+      <circle cx="162" cy="162" r="5.4"/>
+      <circle cx="78" cy="174" r="5.4"/>
+    </g>
+  </g>
+</svg>
