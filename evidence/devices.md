@@ -6,6 +6,24 @@
 
 These summaries come from separate builds and tasks. Raw messages, device identifiers and task IDs are omitted. The Windows analysis script operates on the two accompanying CSVs only.
 
+<a id="android-20b"></a>
+
+## 手机独立推理 · GPT-OSS-20B on Android
+
+Pixel 10 Pro 在 Android 17 上直接运行 GPT-OSS-20B MXFP4。模型文件为 12,109,566,624 字节，采用 4,096 词元窗口，专用引擎预算为 4,500 MiB。下表记录 r85 基线引擎的三次请求。前两次与 USB 传输重叠，第三次单独复测。三次输入均为 49 个词元。
+
+A Pixel 10 Pro running Android 17 used the 12,109,566,624-byte GPT-OSS-20B MXFP4 file locally. The r85 baseline engine used a 4,096-token window and a 4,500 MiB budget. Each prompt had 49 tokens. USB transfers overlapped the first two requests. The last request ran separately.
+
+| 记录 / Run | 生成词元 / Output tokens | 请求时间 / Request time | 进程峰值 / Peak RSS |
+| --- | ---: | ---: | ---: |
+| 1 | 64 | 40.797 s | 4,251.6 MiB |
+| 2 | 64 | 36.390 s | 4,251.5 MiB |
+| 3 | 80 | 46.299 s | 4,252.8 MiB |
+
+峰值来自推理进程自身的 `VmHWM`，不含界面进程和系统。表中时间包含提示词处理。这组数据记录的是历史原生推理，工具执行、完整对话和 r88 预览包的速度均未在这里计时。
+
+Peak RSS comes from the inference process's `VmHWM` and excludes the UI process and OS. Elapsed time includes prompt processing. These historical native runs do not time tool execution, full chats or the r88 preview APK.
+
 ## 只借模型 · Borrowing a model
 
 Android 和 Windows 位于同一局域网。电脑提供一个 Qwen4-35B-A3B 模型，共享的工作区数量为零。第三轮回答找回了第一轮的四位测试值。表中最后一列是手机端记录的整轮耗时。
@@ -24,7 +42,9 @@ The PC shared one local model and no workspaces. The phone recovered a four-digi
 
 A separate LAN trial used a controlled model endpoint and one isolated workspace. The phone missed the final acknowledgement. Looking up the original task after reconnecting recovered the result with one recorded change and zero extra model calls. Revocation blocked further use of that route. These observations cover one failure sequence.
 
-## 阅读蜂群 · Reading on the phone
+<a id="reading-swarm"></a>
+
+## 实验性阅读蜂群 · Experimental reading swarm
 
 早期 Pixel 10 Pro 试验使用系统 Gemini Nano 和同一份合成长日志。分层阅读首次生成 15 份局部笔记，调用 5 次合并笔记。后两次追问复用了这些结果。下表统计全部调用和耗时，每种情况各观察一次。
 
@@ -49,5 +69,6 @@ These SHA-256 digests identify the underlying internal records. The original rec
 
 | Record | SHA-256 |
 | --- | --- |
+| r85 Android native inference | `3bff9974ee4ee42c06cd903922d2f2a7ab3c3651fc030a9bfe612bd79e913dbc` |
 | r88 LAN trials | `ddb75b60bd822918f39d1148d2bad2c3eb1022b285fe5c375de0ed0628c9b08f` |
 | Android reader, build 62 trial in the builds 62–63 report | `86a942ad63bd956dacd75156401840e6fa9d276a881b69b4200321f505da6563` |
