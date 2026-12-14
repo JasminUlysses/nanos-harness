@@ -1,0 +1,3 @@
+cuda_switch,hardware,output_tokens,engine_tok_s,first_ms,peak_process_ws_bytes,gpu_expert_cache_bytes,min_free_mib
+speed,CUDA + CPU,222,19.8802,9823,7445061632,3199446548,2734
+off,CPU,218,3.0818,20210,6096248832,0,2735

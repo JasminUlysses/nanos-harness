@@ -1,0 +1,19 @@
+{
+  "warm": "Name five colors in English, one per line.",
+  "cn": "用中文给中学生解释月相为什么会变化，并描述一个用台灯和小球模拟月相的实验。写成两段，至少200字。",
+  "py": "Write a complete Python function stable_unique(values) using a set to preserve input order. Then give three examples with assert statements and explain time and space complexity.",
+  "num": "先给出 31 的平方减去 17 的平方的十进制结果，然后用平方差公式和直接计算两种方法验算。接着求从 1 到 100 的整数和并解释理由。",
+  "table": "Return a JSON array of the first 20 positive integers, each as an object with integer fields \"n\" and \"square\". No other text.",
+  "long": "In English, write a detailed worked example of building an LRU cache in Python. Include the data structures, the implementation, a step by step trace of 10 operations, tests, and a discussion of the complexity. Write at least 500 words.",
+  "cli": "Write a Python command line application that computes line counts and word counts for UTF-8 files, handles invalid paths, and prints a sorted report. Give at least three usage examples and explain all edge cases. Use at least 400 words.",
+  "train": "请给一位想学骑车的成年人写一份为期七天的训练安排。每天说明目标、练习方法和结束时如何自查。至少写 600 字，用中文。",
+  "db": "Design a SQLite schema for a public library. Write SQL DDL, sample inserts, and queries to find overdue loans and the most popular books. Include a detailed explanation of the indexes. Write at least 500 words.",
+  "valA": "给初中生写一篇科普文章，解释为什么雨后的天空有时会出现两道彩虹。讲清楚水滴中光的路径、颜色顺序与观察位置，并给出一个能在教室里做的实验。至少 600 字。",
+  "valB": "Implement a Python function merge_intervals(intervals) that merges overlapping closed integer intervals. Return sorted pairs. Show the complete implementation, ten unit tests, a worked example and a proof of correctness. Use at least 450 words.",
+  "valC": "A box has 5 red, 4 blue and 3 yellow balls. Three balls are drawn without replacement. Explain how to find the probability of drawing three different colors, exactly two colors and just one color. Check the results two ways and give a Python enumeration. Write at least 500 words.",
+  "valD": "Produce a valid JSON array of 40 objects representing an imaginary forest survey. Each object has a unique integer plot_id, a tree species in English, an integer height_cm, and a boolean flowering. Return just the array.",
+  "fat": "Explain how a database B-tree works to a programmer. Write a long tutorial including a walk-through with keys, pseudocode for search, splits and merges, and examples for an SQL table. Write at least 1200 words.",
+  "extraA": "用具体的日常生活例子解释什么是反馈、延迟、系统惯性和超调。给没有工程背景的读者写一篇结构连贯、至少八百字的中文短文。",
+  "extraB": "Write a detailed Python tutorial about designing a tiny in-memory key-value database with expiring entries. Include full code with type hints, thread safety, test cases and a discussion of performance and correctness. At least 600 words.",
+  "extraC": "Consider a rectangular garden with perimeter 120 m. Give two derivations of its maximum possible area, using algebra and geometry. Then explore what changes when only three sides require fencing. Include worked examples and Python code. At least 500 words."
+}

@@ -8,21 +8,29 @@ Nanos is a local AI assistant for Windows and Android. Give it a workspace to in
 
 <p align="center"><img src="assets/windows-en.png" width="74%" alt="Windows new conversation screen"> <img src="assets/android-en.png" width="21%" alt="Android new conversation screen"></p>
 
+## Same three answers, 45.67 seconds sooner
+
+On a 16 GB laptop, Nanos ran **32.77 GiB** of Qwen4-35B-A3B weights locally. A Chinese article, a Python tutorial and a math derivation totaled **6,636 output tokens**. All three answers matched upstream tandem.cpp byte for byte. The new Windows read schedule raised pooled decode throughput from **19.82 to 21.88 tokens/s** and cut total request time from 362.29 to 316.62 seconds.
+
+Across four separate launches with rotating task order, **all 16 validation answers averaged over 15 tokens/s**. Pooled decoding reached 19.81 tokens/s, with at least 2,510 MiB of RAM available in the samples. [Read the r89 study and check the numbers](evidence/windows/README.md).
+
 ## How little memory can a phone use to run a 20B model?
 
 A Pixel 10 Pro read **11.28 GiB** of GPT-OSS-20B weights from local flash. On one short prompt, the inference process peaked at **902.7 MiB** and generated the same 16 token IDs as a run that peaked at 4,431.7 MiB. A separate 3,880-token prompt nearly filled the 4K window with a peak of **1.63 GiB**. [See the phone measurements](evidence/devices.md#android-20b).
 
 With little RAM, the engine streams the output matrix in blocks and keeps only a few experts. It computes whichever expert arrives first, then sums the results in router order. More RAM raised decoding from 1.02 to 3.17 tokens/s on that prompt. These figures cover the early native engine process. The app and OS need additional memory.
 
-## Run a 32.77 GiB model on a 16 GB laptop
+## From model import to expert paging
 
 When you import a compatible mixture-of-experts (MoE) model, Nanos inspects its GGUF shards and tensor layout to plan reads and caching around the available memory. Switching supported models takes no user-written code. This is the Qwen4-35B-A3B configuration we measured.
 
 ![The laptop had 15.22 GiB of physical RAM. The two GGUF shards totalled 32.77 GiB. Each participating MoE layer selects eight of 256 experts per token. Dots illustrate counts only.](assets/experts-en.svg)
 
-On the same laptop, tuning the host pool, threads, batch size, read policy and VRAM together yielded **55% faster decoding** and **27% less request time** at the median across five short paired trials. Those trials used fixed settings. Adaptive growth was evaluated separately. [See the methods](evidence/README.md).
+In the earlier CPU study on the same laptop, tuning the host pool, threads, batch size, read policy and VRAM together yielded **55% faster decoding** and **27% less request time** at the median across five short paired trials. Those trials used fixed settings. Adaptive growth was evaluated separately. [See the methods](evidence/README.md).
 
-## Three design choices in Nanos
+## How Nanos keeps computation moving
+
+**Read from the opposite end.** Building on tandem.cpp’s hybrid execution, Nanos interleaves row blocks across experts. Helpers touch pages from the far end while compute threads move forward. Prompt processing uses whole-matrix prefetch hints. All selected experts keep their original precision.
 
 **Let the CPU borrow idle VRAM.** On Windows, Nanos can move expert weights evicted from RAM to spare NVIDIA memory. On a hit, the weights return to RAM and the CPU runs the same operation. Enabling this tier alone reduced file bytes read during decoding by **31.87%** at the median across six short pairs. [Trace a cache hit](evidence/README.md#vram).
 
@@ -44,6 +52,8 @@ In a Gemini Nano trial on a Pixel 10 Pro, the swarm identified **A7's timeout an
 - **Delegate the task.** Grant access to a workspace separately. In a disconnect trial, the phone recovered the original result after reconnecting. The PC wrote the file just once. [See the LAN trials](evidence/devices.md).
 
 ## Get started
+
+The r89 CUDA research build is newer than the r88 packages below.
 
 Choose the Windows x64 ZIP or Android APK on the [r88 preview page](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1). On Windows, extract the folder and open `Nanos.exe`. On a compatible ARM64 phone, download GPT-OSS-20B from Model Center to work locally. Switch languages under **Settings → Appearance & motion**.
 
