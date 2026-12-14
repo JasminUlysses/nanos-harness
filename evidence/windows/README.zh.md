@@ -36,4 +36,4 @@ Nanos 沿用 [tandem.cpp](https://github.com/ewhacc/tandem.cpp/tree/6bf15136c20b
 
 在仓库根目录运行 `python evidence/windows/recompute.py`。脚本只读取本地数据，不会加载模型。[逐题结果](runs.csv) · [相对计时](arrivals.csv) · [输出摘要和测量定义](README.md#data-dictionary) · [桌面接入记录](integration.csv)
 
-以上是 r89 Windows 研究构建的同机结果。公开下载的 r88 预览版保留原有引擎。
+以上是 r89 Windows 研究构建的同机结果。这套调度已集成到 [Windows r89 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1)。

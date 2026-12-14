@@ -1,8 +1,8 @@
 <h1 align="center"><img src="assets/nanos.png" width="44" height="44" align="center" alt=""> Nanos Harness</h1>
 
 <p align="center"><strong>Run GPT-OSS-20B on a phone and Qwen4-35B-A3B on a 16 GB laptop.</strong></p>
-<p align="center">Created by <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a> · r88 Preview 1</p>
-<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Download preview</a> · <a href="https://zenodo.org/records/25172886">Technical report 1.2</a> · <a href="evidence/devices.md">Device trials</a> · <a href="evidence/README.md">Methods</a> · <a href="evidence/recompute.py">Analysis script</a></p>
+<p align="center">Created by <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a></p>
+<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1">Windows r89</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a> · <a href="https://zenodo.org/records/25172886">Technical report 1.2</a> · <a href="evidence/devices.md">Device trials</a> · <a href="evidence/README.md">Methods</a> · <a href="evidence/recompute.py">Analysis script</a></p>
 
 Nanos is a local AI assistant for Windows and Android. Give it a workspace to investigate logs, check source passages or draft edits for review. With local model weights and files, inference needs no third-party API.
 
@@ -53,9 +53,11 @@ In a Gemini Nano trial on a Pixel 10 Pro, the swarm identified **A7's timeout an
 
 ## Get started
 
-The r89 CUDA research build is newer than the r88 packages below.
+**[Windows x64 · r89 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1)** Extract the entire ZIP and open `Nanos.exe`. This preview includes the CUDA expert scheduling described above. Plug in the laptop and check **Settings → Inference & output → Advanced**. When acceleration is active, model details show `CUDA + CPU`. [Hardware and setup](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1)
 
-Choose the Windows x64 ZIP or Android APK on the [r88 preview page](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1). On Windows, extract the folder and open `Nanos.exe`. On a compatible ARM64 phone, download GPT-OSS-20B from Model Center to work locally. Switch languages under **Settings → Appearance & motion**.
+**[Android · r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)** Install the APK. On a compatible ARM64 phone, download GPT-OSS-20B from Model Center to work locally.
+
+On either platform, switch languages under **Settings → Appearance & motion**.
 
 Model weights are separate downloads. Borrowing a model sends authorized content to the paired host. External APIs receive the inputs routed to them. Shared context can include history, attachments and tool results. Downloads, search and online tools may also use the network.
 

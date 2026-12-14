@@ -13,7 +13,7 @@ JasminUlysses, 14 December 2026. [Technical report 1.2](https://doi.org/10.5281/
 
 Total request time fell from **362.29 to 316.62 seconds**. The modified Windows backend interleaves row blocks across experts, overlaps forward computation with reverse page touches, and issues prefetch hints for whole matrices during prompt processing. The model still selects eight of 256 experts per layer. The computation uses the original quantization.
 
-In a second experiment, four process launches rotated the task order. **All 16 answers averaged above 15 tokens/s** and pooled decode reached **19.81 tokens/s**. Available RAM stayed at or above 2,510 MiB in the recorded samples. The first 64 tokens pooled at 14.92 tokens/s. The public r88 packages predate this r89 work.
+In a second experiment, four process launches rotated the task order. **All 16 answers averaged above 15 tokens/s** and pooled decode reached **19.81 tokens/s**. Available RAM stayed at or above 2,510 MiB in the recorded samples. The first 64 tokens pooled at 14.92 tokens/s. [Windows r89 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1) now includes the scheduler evaluated here.
 
 ## Recompute the results
 

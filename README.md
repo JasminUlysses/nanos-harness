@@ -1,8 +1,8 @@
 <h1 align="center"><img src="assets/nanos.png" width="44" height="44" align="center" alt=""> Nanos Harness</h1>
 
 <p align="center"><strong>在手机上跑 GPT-OSS-20B，在 16 GB 笔记本上跑 Qwen4-35B-A3B。</strong></p>
-<p align="center">项目作者 <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a> · r88 Preview 1</p>
-<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">下载预览版</a> · <a href="https://zenodo.org/records/25172886">英文技术报告 1.2</a> · <a href="evidence/devices.md">双端实测</a> · <a href="evidence/README.md">实验方法</a> · <a href="evidence/recompute.py">复算脚本</a></p>
+<p align="center">项目作者 <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a></p>
+<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1">Windows r89</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a> · <a href="https://zenodo.org/records/25172886">英文技术报告 1.2</a> · <a href="evidence/devices.md">双端实测</a> · <a href="evidence/README.md">实验方法</a> · <a href="evidence/recompute.py">复算脚本</a></p>
 
 Nanos 让你用自己的设备运行 AI 助手。把文件放进工作区，就能让它查日志、核对原文、提出修改建议。选用本地模型时，推理无需第三方 API。
 
@@ -53,7 +53,11 @@ Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一
 
 ## 开始使用
 
-上面的 CUDA 提速属于 r89 研究构建。请从 [r88 预发布页](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1) 下载 Windows x64 ZIP 或 Android APK。Windows 解压后打开 `Nanos.exe`。在兼容的 ARM64 手机上，可以从模型中心下载 GPT-OSS-20B，直接使用手机工作。两端均可在**设置 → 外观与动效**切换语言。
+**[Windows x64 · r89 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1)**　完整解压 ZIP，打开 `Nanos.exe`。这版已集成上文的 CUDA 专家加速。接通电源，在「设置 → 推理与输出 → 高级设置」中查看加速选项。兼容的模型和设备启用后，模型详情会显示 `CUDA + CPU`。[硬件条件与配置](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1)
+
+**[Android · r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)**　安装 APK。在兼容的 ARM64 手机上，可以从模型中心下载 GPT-OSS-20B，直接在手机上使用。
+
+两端均可在**设置 → 外观与动效**切换语言。
 
 模型权重另行获取。借用电脑时，获准内容会发给配对设备。使用外部 API 时，服务商会收到相应输入。发送上下文可能包含历史、附件和工具结果。下载、搜索和联网工具也会访问网络。
 
