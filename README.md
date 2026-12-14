@@ -2,23 +2,31 @@
 
 <p align="center"><strong>在手机上跑 GPT-OSS-20B，在 16 GB 笔记本上跑 Qwen4-35B-A3B。</strong></p>
 <p align="center">项目作者 <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a></p>
-<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1">Windows r89</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a> · <a href="https://zenodo.org/records/25172886">英文技术报告 1.2</a> · <a href="evidence/devices.md">双端实测</a> · <a href="evidence/README.md">实验方法</a> · <a href="evidence/recompute.py">复算脚本</a></p>
+<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1">Windows r91</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a> · <a href="https://zenodo.org/records/25172886">英文技术报告 1.2</a> · <a href="evidence/devices.md">双端实测</a> · <a href="evidence/README.md">实验方法</a> · <a href="evidence/recompute.py">复算脚本</a></p>
 
 Nanos 让你用自己的设备运行 AI 助手。把文件放进工作区，就能让它查日志、核对原文、提出修改建议。选用本地模型时，推理无需第三方 API。
 
 <p align="center"><img src="assets/windows.png" width="74%" alt="Windows 新对话界面"> <img src="assets/android.png" width="21%" alt="Android 新对话界面"></p>
 
-## 在 16 GB 笔记本上，三篇回答逐字相同，少等 45.67 秒
+## 16 GB 笔记本跑 Qwen4-35B-A3B，长篇 JSON 解码达到 65.48 token/s
 
-Nanos 在本地运行 **32.77 GiB** 的 Qwen4-35B-A3B 权重。中文科普、Python 教程和数学推导共生成 **6,636 个词元**，三篇正文与原版 tandem.cpp 逐字相同。新的 Windows 专家读取调度把合并解码速度从 **19.82 提到 21.88 token/s**，总耗时从 362.29 秒降到 316.62 秒。
+我们让模型生成模拟森林调查记录、办公资产清单和列车时刻表。Nanos 在一台 **16 GB 内存、8 GiB 显存**的笔记本上运行了 **32.77 GiB** 的 Qwen4-35B-A3B UD-Q4_K_M 权重。五次输出共 540 条记录，全部通过 JSON 解析和字段类型检查。
 
-另一次实测轮换四道题的顺序，四次启动的 **16 条回答均超过 15 token/s**，合并 19.81，最低可用内存 2,510 MiB。[查看 r89 研究记录和复算方法](evidence/windows/README.zh.md)
+| r91 实测 | 输出规模 | 解码速度 |
+|---|---|---:|
+| 引擎 · 长篇 JSON | 5 份完整回答，12,854 个词元 | **65.48 token/s** |
+| 引擎 · GSM8K 数学题 | 前 40 题答对 39 题，10,512 个词元 | **41.64 token/s** |
+| Windows 应用 · 森林调查 | 120 条记录，2,890 个词元 | **62.45 token/s** |
+
+**同样开启多词元预测，Nanos 还能快多少？** 在同一台电脑上，原版 tandem.cpp v0.6.1 和 Nanos 使用相同参数，依次生成森林调查和资产清单。两份回答的 **5,106 个词元编号逐个相同**。Nanos 把合并解码速度从 **57.33 提到 64.27 token/s（+12.1%）**。计入等待首字的时间，两次请求合计少等 **19.14 秒**。
+
+[查看 r91 配置与分项计时](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1) · [查看 r89 单词元实验](evidence/windows/README.zh.md)
 
 ## 在手机上跑 20B，内存能省到哪一步？
 
 Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一道短题，推理进程峰值只有 **902.7 MiB** 时，生成的 16 个词元与峰值 4,431.7 MiB 的那次逐个相同。另一次输入 3,880 个词元，接近 4K 上下文上限，峰值约 **1.63 GiB**。[查看手机实测](evidence/devices.md#android-20b)
 
-内存紧时，引擎把输出矩阵分块读取，只缓存少量专家。哪个专家先读完就先算，最后仍按模型指定的顺序求和。两档的解码速度分别为 1.02 和 3.17 词元/秒。以上是早期原生引擎的进程数据，系统和应用另占内存。
+内存紧时，引擎把输出矩阵分块读取，只缓存少量专家。哪个专家先读完就先算，最后仍按模型指定的顺序求和。低内存档在这道题上生成较慢。以上是早期原生引擎的进程数据，系统和应用另占内存。
 
 ## 导入模型，自动安排专家读取
 
@@ -30,7 +38,7 @@ Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一
 
 ## Nanos 怎样让模型少等数据？
 
-**从矩阵两端同时推进。** r89 在 tandem.cpp 混合执行的基础上，让计算线程从头处理，辅助线程从尾部提前触页。读题时再按整块矩阵预读。模型仍然使用原来的精度和全部选中专家。
+**一次预测多个词元，主模型成批验证。** 在这份 Qwen4 上，Nanos 让内置预测层留在 GPU，主干 40 层的专家由 CPU 和 GPU 分担。处理 JSON 时，预测层一次最多提出 4 个候选词元。借助 tandem.cpp 的多词元预测，主模型一次就能验证整段。Nanos 把原本用于单词元解码的专家预读和分块计算扩展到验证阶段。计算线程从矩阵头部向前算，辅助线程从尾部提前读页。全程保留原始权重，每层选出的 8 个专家都参与计算。
 
 **用显存缓存 CPU 刚换出的专家。** Windows 将内存里刚换出的专家权重暂存到 NVIDIA 显存。下一次命中，权重回到内存，仍由 CPU 计算。只切换这一层缓存，六组短测中解码阶段的文件读取量下降了 **31.87%**（配对中位数）。[看数据怎样流动](evidence/README.md#vram)
 
@@ -53,7 +61,7 @@ Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一
 
 ## 开始使用
 
-**[Windows x64 · r89 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1)**　完整解压 ZIP，打开 `Nanos.exe`。这版已集成上文的 CUDA 专家加速。接通电源，在「设置 → 推理与输出 → 高级设置」中查看加速选项。兼容的模型和设备启用后，模型详情会显示 `CUDA + CPU`。[硬件条件与配置](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1)
+**[Windows x64 · r91 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)**　完整解压 ZIP，打开 `Nanos.exe`。接通电源，在「设置 → 推理与输出 → 高级设置」中开启 CUDA 专家加速。对于带兼容预测层的模型，将「多词元预测」设为「自动」，Nanos 会根据当前输入选择通用、结构化数据或中文模式。模型详情显示提议和接受的词元数。[硬件条件与配置](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)
 
 **[Android · r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)**　安装 APK。在兼容的 ARM64 手机上，可以从模型中心下载 GPT-OSS-20B，直接在手机上使用。
 

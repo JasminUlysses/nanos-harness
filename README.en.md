@@ -2,23 +2,31 @@
 
 <p align="center"><strong>Run GPT-OSS-20B on a phone and Qwen4-35B-A3B on a 16 GB laptop.</strong></p>
 <p align="center">Created by <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a></p>
-<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1">Windows r89</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a> · <a href="https://zenodo.org/records/25172886">Technical report 1.2</a> · <a href="evidence/devices.md">Device trials</a> · <a href="evidence/README.md">Methods</a> · <a href="evidence/recompute.py">Analysis script</a></p>
+<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1">Windows r91</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a> · <a href="https://zenodo.org/records/25172886">Technical report 1.2</a> · <a href="evidence/devices.md">Device trials</a> · <a href="evidence/README.md">Methods</a> · <a href="evidence/recompute.py">Analysis script</a></p>
 
 Nanos is a local AI assistant for Windows and Android. Give it a workspace to investigate logs, check source passages or draft edits for review. With local model weights and files, inference needs no third-party API.
 
 <p align="center"><img src="assets/windows-en.png" width="74%" alt="Windows new conversation screen"> <img src="assets/android-en.png" width="21%" alt="Android new conversation screen"></p>
 
-## Same three answers, 45.67 seconds sooner
+## Long JSON at 65.48 tokens/s on a 16 GB laptop
 
-On a 16 GB laptop, Nanos ran **32.77 GiB** of Qwen4-35B-A3B weights locally. A Chinese article, a Python tutorial and a math derivation totaled **6,636 output tokens**. All three answers matched upstream tandem.cpp byte for byte. The new Windows read schedule raised pooled decode throughput from **19.82 to 21.88 tokens/s** and cut total request time from 362.29 to 316.62 seconds.
+We asked Qwen4 to generate a forest survey, an office inventory and a timetable of 100 fictional train journeys. Nanos ran **32.77 GiB** of Qwen4-35B-A3B UD-Q4_K_M weights on a laptop with **16 GB of RAM and 8 GiB of VRAM**. All five responses parsed as JSON, and all 540 records passed the field type checks.
 
-Across four separate launches with rotating task order, **all 16 validation answers averaged over 15 tokens/s**. Pooled decoding reached 19.81 tokens/s, with at least 2,510 MiB of RAM available in the samples. [Read the r89 study and check the numbers](evidence/windows/README.md).
+| r91 workload | Output | Decode rate |
+|---|---|---:|
+| Engine · Long JSON | 5 complete responses, 12,854 tokens | **65.48 tokens/s** |
+| Engine · GSM8K math | 39 correct on the first 40 problems, 10,512 tokens | **41.64 tokens/s** |
+| Windows app · Forest survey | 120 records, 2,890 tokens | **62.45 tokens/s** |
+
+**How much faster was Nanos with the same prediction settings?** We enabled multi-token prediction in both upstream tandem.cpp v0.6.1 and Nanos, then ran the forest and inventory prompts in the same order with matching settings. **All 5,106 output token IDs matched.** Pooled decoding rose from **57.33 to 64.27 tokens/s (+12.1%)**. Including the wait for the first token, the two requests finished **19.14 seconds sooner** in total.
+
+[See the r91 setup and timings](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1) · [Read the r89 single-token study](evidence/windows/README.md)
 
 ## How little memory can a phone use to run a 20B model?
 
 A Pixel 10 Pro read **11.28 GiB** of GPT-OSS-20B weights from local flash. On one short prompt, the inference process peaked at **902.7 MiB** and generated the same 16 token IDs as a run that peaked at 4,431.7 MiB. A separate 3,880-token prompt nearly filled the 4K window with a peak of **1.63 GiB**. [See the phone measurements](evidence/devices.md#android-20b).
 
-With little RAM, the engine streams the output matrix in blocks and keeps only a few experts. It computes whichever expert arrives first, then sums the results in router order. More RAM raised decoding from 1.02 to 3.17 tokens/s on that prompt. These figures cover the early native engine process. The app and OS need additional memory.
+With little RAM, the engine streams the output matrix in blocks and keeps only a few experts. It computes whichever expert arrives first, then sums the results in router order. The low-memory run decoded more slowly on this prompt. These figures cover the early native engine process. The app and OS need additional memory.
 
 ## From model import to expert paging
 
@@ -30,7 +38,7 @@ In the earlier CPU study on the same laptop, tuning the host pool, threads, batc
 
 ## How Nanos keeps computation moving
 
-**Read from the opposite end.** Building on tandem.cpp’s hybrid execution, Nanos interleaves row blocks across experts. Helpers touch pages from the far end while compute threads move forward. Prompt processing uses whole-matrix prefetch hints. All selected experts keep their original precision.
+**Predict several tokens and verify them together.** On this Qwen4 model, Nanos keeps the built-in prediction head on the GPU while the CPU and GPU share expert work across the 40 main layers. For JSON, the head proposes up to four tokens at a time. The main model verifies the sequence in one pass using tandem.cpp’s multi-token prediction. Nanos extends its expert prefetching and row scheduling to these verification batches. Compute threads work forward while helpers read pages from the other end of each matrix. The engine uses the original weights and computes all eight selected experts per layer.
 
 **Let the CPU borrow idle VRAM.** On Windows, Nanos can move expert weights evicted from RAM to spare NVIDIA memory. On a hit, the weights return to RAM and the CPU runs the same operation. Enabling this tier alone reduced file bytes read during decoding by **31.87%** at the median across six short pairs. [Trace a cache hit](evidence/README.md#vram).
 
@@ -53,7 +61,7 @@ In a Gemini Nano trial on a Pixel 10 Pro, the swarm identified **A7's timeout an
 
 ## Get started
 
-**[Windows x64 · r89 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1)** Extract the entire ZIP and open `Nanos.exe`. This preview includes the CUDA expert scheduling described above. Plug in the laptop and check **Settings → Inference & output → Advanced**. When acceleration is active, model details show `CUDA + CPU`. [Hardware and setup](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1)
+**[Windows x64 · r91 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)** Extract the entire ZIP and run `Nanos.exe`. Plug in the laptop and enable **CUDA expert acceleration** under **Settings → Inference & output → Advanced**. For models with a compatible prediction head, set **Multi-token prediction** to **Auto**. Nanos chooses General, Structured data or Chinese for each prompt. Model details show how many proposed tokens the main model accepted. [Hardware and setup](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)
 
 **[Android · r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)** Install the APK. On a compatible ARM64 phone, download GPT-OSS-20B from Model Center to work locally.
 
