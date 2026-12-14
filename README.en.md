@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Run GPT-OSS-20B on a phone and Qwen4-35B-A3B on a 16 GB laptop.</strong></p>
 <p align="center">Created by <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a> · r88 Preview 1</p>
-<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Download preview</a> · <a href="https://zenodo.org/records/25162382">Technical report</a> · <a href="evidence/devices.md">Device trials</a> · <a href="evidence/README.md">Methods</a> · <a href="evidence/recompute.py">Analysis script</a></p>
+<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Download preview</a> · <a href="https://zenodo.org/records/25172886">Technical report 1.2</a> · <a href="evidence/devices.md">Device trials</a> · <a href="evidence/README.md">Methods</a> · <a href="evidence/recompute.py">Analysis script</a></p>
 
 Nanos is a local AI assistant for Windows and Android. Give it a workspace to investigate logs, check source passages or draft edits for review. With local model weights and files, inference needs no third-party API.
 
@@ -67,4 +67,6 @@ This repository publishes research notes, sanitized measurements and an offline 
 
 ## Cite the report
 
-JasminUlysses. (2026). *Nanos Harness - Expert paging and evidence reuse on personal devices* (Version 1.1). Zenodo. [https://doi.org/10.5281/zenodo.25162382](https://doi.org/10.5281/zenodo.25162382)
+JasminUlysses. (2026). *Nanos Harness - Expert paging and evidence reuse on personal devices* (Version 1.2). Zenodo. [https://doi.org/10.5281/zenodo.25172886](https://doi.org/10.5281/zenodo.25172886)
+
+[Version 1.1 and the original experiments](https://doi.org/10.5281/zenodo.25162382)

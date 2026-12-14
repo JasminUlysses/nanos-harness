@@ -1,6 +1,6 @@
 # Windows scheduling study | Nanos Harness 1.2
 
-JasminUlysses, 14 December 2026. [中文](README.zh.md) · [Project](https://github.com/JasminUlysses/nanos-harness) · [Upstream at the tested revision](https://github.com/ewhacc/tandem.cpp/tree/6bf15136c20b06490b2b4073669fcb0521132b56).
+JasminUlysses, 14 December 2026. [Technical report 1.2](https://doi.org/10.5281/zenodo.25172886) · [中文](README.zh.md) · [Project](https://github.com/JasminUlysses/nanos-harness) · [Upstream at the tested revision](https://github.com/ewhacc/tandem.cpp/tree/6bf15136c20b06490b2b4073669fcb0521132b56).
 
 **The same 6,636 output tokens took 45.67 seconds less.** On a 16 GB laptop, the Nanos desktop client ran Qwen4-35B-A3B with the same two GGUF files and the same compute settings. Each complete answer matched the [upstream version](https://github.com/ewhacc/tandem.cpp/tree/6bf15136c20b06490b2b4073669fcb0521132b56) byte for byte.
 

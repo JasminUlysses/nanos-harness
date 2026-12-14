@@ -1,6 +1,6 @@
 # 三篇回答逐字相同，少等 45.67 秒
 
-JasminUlysses · 2026 年 12 月 14 日 · [English](README.md) · [项目首页](../../README.md)
+JasminUlysses · 2026 年 12 月 14 日 · [英文技术报告 1.2](https://doi.org/10.5281/zenodo.25172886) · [English](README.md) · [项目首页](../../README.md)
 
 在一台 16 GB 笔记本上，Nanos 使用原来的 32.77 GiB Qwen4-35B-A3B 量化权重。三篇回答自然结束，正文的 UTF-8 字节逐篇一致。换用改进后的 Windows 读取调度，合并解码速度提高 **10.4%**，总等待时间缩短 **12.6%**。
 
