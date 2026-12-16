@@ -69,6 +69,8 @@ In a Gemini Nano trial on a Pixel 10 Pro, the swarm identified **A7's timeout an
 
 ## Get started
 
+Windows is free for personal and internal business use, including commercial work. [License](windows/LICENSE-WINDOWS.md) and [notices for earlier versions](windows/README.md).
+
 **[Windows x64 · r91 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)** Extract the entire ZIP and run `Nanos.exe`. Plug in the laptop and enable **CUDA expert acceleration** under **Settings → Inference & output → Advanced**. For models with a compatible prediction head, set **Multi-token prediction** to **Auto**. Nanos chooses General, Structured data or Chinese for each prompt. Model details show how many proposed tokens the main model accepted. [Hardware and setup](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)
 
 **[Android · r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)** Install the APK. On a compatible ARM64 phone, download GPT-OSS-20B from Model Center to work locally.

@@ -69,6 +69,8 @@ Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一
 
 ## 开始使用
 
+Windows 个人和企业内部使用免费，可用于商业工作。[使用许可](windows/LICENSE-WINDOWS.md)　[旧版许可补充包](windows/README.md)
+
 **[Windows x64 · r91 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)**　完整解压 ZIP，打开 `Nanos.exe`。接通电源，在「设置 → 推理与输出 → 高级设置」中开启 CUDA 专家加速。对于带兼容预测层的模型，将「多词元预测」设为「自动」，Nanos 会根据当前输入选择通用、结构化数据或中文模式。模型详情显示提议和接受的词元数。[硬件条件与配置](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)
 
 **[Android · r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)**　安装 APK。在兼容的 ARM64 手机上，可以从模型中心下载 GPT-OSS-20B，直接在手机上使用。
