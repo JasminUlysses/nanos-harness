@@ -1,0 +1,149 @@
+name: Correct notices for the four existing Windows previews
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-notices-once.yml']
+permissions: {}
+jobs:
+  repack:
+    if: github.repository == 'JasminUlysses/nanos-harness' && github.event.before == '151e77e892be7c5c9f7dab5b682e2b5f90fbc185' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - name: Verify each published input and output before attaching additional files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          """Rebuild the four published Windows previews with corrected documentation only."""
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib, struct, json, sys, shutil, os
+          
+          def digest(file):
+              h=hashlib.sha256()
+              for chunk in iter(lambda:file.read(1024*1024), b''):
+                  h.update(chunk)
+              return h.hexdigest()
+          
+          def entries(file, archive):
+              # The known releases are single-volume, ordinary ZIPs without ZIP64 offsets.
+              rows=[]
+              file.seek(archive.start_dir)
+              for info in archive.infolist():
+                  row=file.read(46)
+                  assert row[:4]==b'PK\x01\x02'
+                  size=sum(struct.unpack_from('<HHH',row,28))
+                  row+=file.read(size)
+                  assert struct.unpack_from('<I',row,42)[0]==info.header_offset
+                  rows.append((info,row))
+              return rows
+          
+          def copy_package(folder, item):
+              src=folder/item['base']
+              addon=folder/item['overlay']
+              target=folder/item['revised']
+              for path,key in ((src,'sha'),(addon,'shaOverlay')):
+                  with path.open('rb') as f:
+                      if digest(f)!=item[key]:
+                          raise ValueError('Unexpected SHA-256 for '+path.name)
+              allowed={'Nanos/'+n for n in ('LICENSE-WINDOWS.md','THIRD_PARTY.md','third-party/NOTICES.txt','third-party/Adobe-Glyphs.txt','third-party/ATTRIBUTION.txt','third-party/ENGINE-NOTICES.txt','third-party/JAVA-COMPONENTS.csv')}
+              with src.open('rb') as orig,addon.open('rb') as docs,ZipFile(orig) as old,ZipFile(docs) as new:
+                  assert set(new.namelist())==allowed and len(new.namelist())==len(allowed)
+                  assert len(old.namelist())==len(set(old.namelist()))
+                  if not target.exists():
+                      tmp=target.with_suffix('.pending')
+                      rows=[]
+                      with tmp.open('xb') as out:
+                          for file,archive in ((orig,old),(docs,new)):
+                              listing=sorted(entries(file,archive),key=lambda e:e[0].header_offset)
+                              ends=[x[0].header_offset for x in listing[1:]]+[archive.start_dir]
+                              for (info,row),end in zip(listing,ends):
+                                  if archive is old and info.filename in allowed:
+                                      continue
+                                  rows.append(row[:42]+struct.pack('<I',out.tell())+row[46:])
+                                  file.seek(info.header_offset)
+                                  count=end-info.header_offset
+                                  assert count>0
+                                  while count:
+                                      data=file.read(min(count,1024*1024))
+                                      if not data:raise EOFError(info.filename)
+                                      out.write(data)
+                                      count-=len(data)
+                          directory=out.tell()
+                          for row in rows:out.write(row)
+                          out.write(struct.pack('<4s4H2IH',b'PK\x05\x06',0,0,len(rows),len(rows),out.tell()-directory,directory,0))
+                      check=tmp
+                  else:
+                      check=target
+                  with ZipFile(check) as result:
+                      assert result.testzip() is None
+                      assert set(result.namelist())==set(old.namelist())|allowed and len(set(result.namelist()))==len(result.namelist())
+                      for name in result.namelist():
+                          expected=new if name in allowed else old
+                          with result.open(name) as current,expected.open(name) as original:
+                              if digest(current)!=digest(original):
+                                  raise ValueError('Content mismatch for '+name)
+                  if check!=target:check.rename(target)
+              with target.open('rb') as z:return digest(z)
+          import subprocess,base64
+          repo='JasminUlysses/nanos-harness'
+          items={
+            "v1.0.88-preview.1": {
+              "base": "Nanos-r88-preview.1-Windows-x64.zip",
+              "sha": "46e3fcc50bdf74b1b72f4d346074d5595127ffd5b42f439ddcfc09820f2cc20d",
+              "overlay": "Nanos-r88-Windows-notices.zip",
+              "shaOverlay": "c2fdf01657ff753c7b4f5d277070f0a8f8b326320fc460204337c630abaa0f50",
+              "revised": "Nanos-r88-preview.1-Windows-x64-notices.1.zip",
+              "revisedHash": "fc16a3c355fdbab5691400756be00254aaf85bb7920466a1c1f0ba0bda9b4b78"
+            },
+            "v1.0.89-preview.1": {
+              "base": "Nanos-r89-preview.1-Windows-x64.zip",
+              "sha": "3d72f8fc0cda71bbd6772fd97131a748524459ab9a09d3e4d664503bac8585fb",
+              "overlay": "Nanos-r89-Windows-notices.zip",
+              "shaOverlay": "76e656370e4e421469e5fbb65fa416a770f86b83028f0ef119948b3b982c91f0",
+              "revised": "Nanos-r89-preview.1-Windows-x64-notices.1.zip",
+              "revisedHash": "5347860411bf27a689bbadc4862cb71b53df30934da4e9b4b1bc3708f7138d17"
+            },
+            "v1.0.90-preview.1": {
+              "base": "Nanos-r90-preview.1-Windows-x64.zip",
+              "sha": "7856632c15dd458673b36f48b346b89e76897ed1248ab025f9ddf46fa666deaa",
+              "overlay": "Nanos-r90-Windows-notices.zip",
+              "shaOverlay": "daaa753ee926549e48be7d41587251adb9e63fbfb5e8b1d390e16c7c953f894d",
+              "revised": "Nanos-r90-preview.1-Windows-x64-notices.1.zip",
+              "revisedHash": "0b374665a3dae53c511952a112008471194abaa4d6af754937df09bae15fe97f"
+            },
+            "v1.0.91-preview.1": {
+              "base": "Nanos-r91-preview.1-Windows-x64.zip",
+              "sha": "983076aec2555b473b854cb3539f7d1bd8f74afd16dbc2f634ae4d876de9d3dc",
+              "overlay": "Nanos-r91-Windows-notices.zip",
+              "shaOverlay": "f093aaf649c1bf6b28dee504c918531f1838b4e83ac404888400ddf5393bc4ec",
+              "revised": "Nanos-r91-preview.1-Windows-x64-notices.1.zip",
+              "revisedHash": "a0d26ba83b35daa964739ead2f8c6ed3d1fcdde88d9e456211ec87c890f0181e"
+            }
+          }
+          for tag,entry in reversed(items.items()):
+              old=entry['base']
+              overlay=entry['overlay']
+              revised=entry['revised']
+              info=json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/releases/tags/{tag}']))
+              assets={row['name']:row['digest'] for row in info['assets']}
+              assert info['prerelease'] and not info['draft'] and assets[old]=='sha256:'+entry['sha']
+              todo=[]
+              for name,key in [(overlay,'shaOverlay'),(revised,'revisedHash')]:
+                  if name in assets:
+                      assert assets[name]=='sha256:'+entry[key]
+                  else:
+                      todo.append(name)
+              if not todo:
+                  continue
+              subprocess.run(['gh','release','download',tag,'--repo',repo,'--pattern',old],check=True)
+              meta=json.loads(subprocess.check_output(['gh','api',f"repos/{repo}/contents/windows/{overlay}?ref=151e77e892be7c5c9f7dab5b682e2b5f90fbc185"]))
+              Path(overlay).write_bytes(base64.b64decode(meta['content']))
+              actual=copy_package(Path('.'),entry)
+              if actual!=entry['revisedHash']:
+                  raise ValueError(revised)
+              print(actual,revised,flush=True)
+              subprocess.run(['gh','release','upload',tag,'--repo',repo,*todo],check=True)
