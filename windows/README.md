@@ -6,12 +6,12 @@
 
 Personal and internal business use is free. For an existing installation, extract the matching supplement beside the original Nanos folder, merge the folders and replace the matching documents. Keep the other licenses and Java source archive in place. Supplements contain documentation only.
 
-| Windows | 发布页 / Release | 声明补充包 / Notices |
+| Windows | 完整包 / Updated package | 声明补充包 / Supplement |
 |---|---|---|
-| r91 | [v1.0.91-preview.1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1) | [Nanos-r91-Windows-notices.zip](https://github.com/JasminUlysses/nanos-harness/raw/refs/heads/main/windows/Nanos-r91-Windows-notices.zip) |
-| r90 | [v1.0.90-preview.1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.90-preview.1) | [Nanos-r90-Windows-notices.zip](https://github.com/JasminUlysses/nanos-harness/raw/refs/heads/main/windows/Nanos-r90-Windows-notices.zip) |
-| r89 | [v1.0.89-preview.1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1) | [Nanos-r89-Windows-notices.zip](https://github.com/JasminUlysses/nanos-harness/raw/refs/heads/main/windows/Nanos-r89-Windows-notices.zip) |
-| r88 | [v1.0.88-preview.1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1) | [Nanos-r88-Windows-notices.zip](https://github.com/JasminUlysses/nanos-harness/raw/refs/heads/main/windows/Nanos-r88-Windows-notices.zip) |
+| [r91](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1) | [完整下载 / Full ZIP](https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.91-preview.1/Nanos-r91-preview.1-Windows-x64-notices.1.zip) | [声明 / Notices](https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.91-preview.1/Nanos-r91-Windows-notices.zip) |
+| [r90](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.90-preview.1) | [完整下载 / Full ZIP](https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.90-preview.1/Nanos-r90-preview.1-Windows-x64-notices.1.zip) | [声明 / Notices](https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.90-preview.1/Nanos-r90-Windows-notices.zip) |
+| [r89](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.89-preview.1) | [完整下载 / Full ZIP](https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.89-preview.1/Nanos-r89-preview.1-Windows-x64-notices.1.zip) | [声明 / Notices](https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.89-preview.1/Nanos-r89-Windows-notices.zip) |
+| [r88](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1) | [完整下载 / Full ZIP](https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.88-preview.1/Nanos-r88-preview.1-Windows-x64-notices.1.zip) | [声明 / Notices](https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.88-preview.1/Nanos-r88-Windows-notices.zip) |
 
 [SHA-256 校验值 / SHA-256 checksums](SHA256SUMS.txt)
 
