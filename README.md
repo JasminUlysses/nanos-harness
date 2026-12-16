@@ -8,6 +8,14 @@ Nanos 让你用自己的设备运行 AI 助手。把文件放进工作区，就�
 
 <p align="center"><img src="assets/windows.png" width="74%" alt="Windows 新对话界面"> <img src="assets/android.png" width="21%" alt="Android 新对话界面"></p>
 
+## 一个桌面，两个光标
+
+你在前台拖动素材时，AI 能在另一个窗口里框选 Blender 相机吗？在一次 Windows 实验中，前台测试窗口完整收到了按下、横移 842 像素和松开。这三个事件都发生在 Nanos 的一次后台框选调用期间。随后核对画面，只有相机被选中。
+
+我们让测试程序持续移动系统指针。Nanos 的研究版在 8 款应用中完成了 **19 项预定任务，共 20 项**。另一组实验去掉后续截图等待，**120 次后台调用每次都与前台鼠标移动重叠**，120 次操作均通过结果核对。
+
+[实验方法与逐项结果](evidence/computer-use/README.zh.md)　[英文报告](https://doi.org/10.5281/zenodo.25276656)　[数据与复算脚本](https://zenodo.org/records/25276656/files/Nanos-Computer-Use-Evidence-v1.0.zip?download=1)
+
 ## 16 GB 笔记本跑 Qwen4-35B-A3B，长篇 JSON 解码达到 65.48 token/s
 
 我们让模型生成模拟森林调查记录、办公资产清单和列车时刻表。Nanos 在一台 **16 GB 内存、8 GiB 显存**的笔记本上运行了 **32.77 GiB** 的 Qwen4-35B-A3B UD-Q4_K_M 权重。五次输出共 540 条记录，全部通过 JSON 解析和字段类型检查。
@@ -76,6 +84,8 @@ Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一
 **JasminUlysses** 发起了 Nanos Harness，提出让兼容的 MoE 模型自动适配设备，制定了按生成速度和系统余量调整缓存的标准，并参与双端实机验收。AI 编程工具协助了实现、调试、实验分析和文档撰写。
 
 ## 引用技术报告
+
+JasminUlysses. (2026). *Nanos Computer Use: Design and Evaluation of Concurrent Human and Agent Interaction with Background Windows on a Single Windows Desktop* (Version 1.0). Zenodo. [https://doi.org/10.5281/zenodo.25276656](https://doi.org/10.5281/zenodo.25276656)
 
 JasminUlysses. (2026). *Nanos Harness - Expert paging and evidence reuse on personal devices* (Version 1.2). Zenodo. [https://doi.org/10.5281/zenodo.25172886](https://doi.org/10.5281/zenodo.25172886)
 

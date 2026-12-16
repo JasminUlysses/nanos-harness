@@ -8,6 +8,14 @@ Nanos is a local AI assistant for Windows and Android. Give it a workspace to in
 
 <p align="center"><img src="assets/windows-en.png" width="74%" alt="Windows new conversation screen"> <img src="assets/android-en.png" width="21%" alt="Android new conversation screen"></p>
 
+## One desktop, two cursors
+
+Can you keep dragging a clip while an assistant selects a camera in Blender? In one Windows trial, a foreground test window received a press, an 842-pixel drag and a release during a single background selection call. The next Blender image showed only the camera selected.
+
+With a program continuously moving the system pointer, a Nanos research build completed **19 of 20 scripted tasks across eight applications**. In a separate run that excluded the wait for later screenshots, **all 120 native calls overlapped foreground motion**. Each action passed its own result check.
+
+[Methods and results](evidence/computer-use/README.md)　[Technical report](https://doi.org/10.5281/zenodo.25276656)　[Data and analysis script](https://zenodo.org/records/25276656/files/Nanos-Computer-Use-Evidence-v1.0.zip?download=1)
+
 ## Long JSON at 65.48 tokens/s on a 16 GB laptop
 
 We asked Qwen4 to generate a forest survey, an office inventory and a timetable of 100 fictional train journeys. Nanos ran **32.77 GiB** of Qwen4-35B-A3B UD-Q4_K_M weights on a laptop with **16 GB of RAM and 8 GiB of VRAM**. All five responses parsed as JSON, and all 540 records passed the field type checks.
@@ -75,7 +83,9 @@ This repository publishes research notes, sanitized measurements and an offline 
 
 **JasminUlysses** created Nanos Harness, proposed automatic device adaptation for compatible MoE models, defined when to grow the cache based on available memory and generation speed, and helped test both platforms on physical devices. AI coding tools assisted with implementation, debugging, analysis and writing.
 
-## Cite the report
+## Cite the reports
+
+JasminUlysses. (2026). *Nanos Computer Use: Design and Evaluation of Concurrent Human and Agent Interaction with Background Windows on a Single Windows Desktop* (Version 1.0). Zenodo. [https://doi.org/10.5281/zenodo.25276656](https://doi.org/10.5281/zenodo.25276656)
 
 JasminUlysses. (2026). *Nanos Harness - Expert paging and evidence reuse on personal devices* (Version 1.2). Zenodo. [https://doi.org/10.5281/zenodo.25172886](https://doi.org/10.5281/zenodo.25172886)
 
