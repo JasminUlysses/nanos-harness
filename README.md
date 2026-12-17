@@ -1,10 +1,10 @@
 <h1 align="center"><img src="assets/nanos.png" width="44" height="44" align="center" alt=""> Nanos Harness</h1>
 
-<p align="center"><strong>在手机上跑 GPT-OSS-20B，在 16 GB 笔记本上跑 Qwen4-35B-A3B。</strong></p>
+<p align="center"><strong>一个桌面，两个光标。你用电脑，AI 在另一个窗口工作。</strong></p>
 <p align="center">项目作者 <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a></p>
-<p align="center"><a href="README.en.md">English</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1">Windows r91</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a> · <a href="https://zenodo.org/records/25172886">英文技术报告 1.2</a> · <a href="evidence/devices.md">双端实测</a> · <a href="evidence/README.md">实验方法</a> · <a href="evidence/recompute.py">复算脚本</a></p>
+<p align="center"><a href="README.en.md">English</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100">Windows 1.0</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a>　<a href="https://zenodo.org/records/25172886">英文技术报告 1.2</a>　<a href="evidence/devices.md">双端实测</a>　<a href="evidence/README.md">实验方法</a>　<a href="evidence/recompute.py">复算脚本</a></p>
 
-Nanos 让你用自己的设备运行 AI 助手。把文件放进工作区，就能让它查日志、核对原文、提出修改建议。选用本地模型时，推理无需第三方 API。
+把项目交给 Nanos，核对资料、修改文件、操作应用。选用本机模型时，推理无需第三方 API。遇到支持后台操作的窗口，你可以继续使用自己的鼠标。
 
 <p align="center"><img src="assets/windows.png" width="74%" alt="Windows 新对话界面"> <img src="assets/android.png" width="21%" alt="Android 新对话界面"></p>
 
@@ -22,13 +22,13 @@ Nanos 让你用自己的设备运行 AI 助手。把文件放进工作区，就�
 
 | r91 实测 | 输出规模 | 解码速度 |
 |---|---|---:|
-| 引擎 · 长篇 JSON | 5 份完整回答，12,854 个词元 | **65.48 token/s** |
-| 引擎 · GSM8K 数学题 | 前 40 题答对 39 题，10,512 个词元 | **41.64 token/s** |
-| Windows 应用 · 森林调查 | 120 条记录，2,890 个词元 | **62.45 token/s** |
+| 引擎　长篇 JSON | 5 份完整回答，12,854 个词元 | **65.48 token/s** |
+| 引擎　GSM8K 数学题 | 前 40 题答对 39 题，10,512 个词元 | **41.64 token/s** |
+| Windows 应用　森林调查 | 120 条记录，2,890 个词元 | **62.45 token/s** |
 
 **同样开启多词元预测，Nanos 还能快多少？** 在同一台电脑上，原版 tandem.cpp v0.6.1 和 Nanos 使用相同参数，依次生成森林调查和资产清单。两份回答的 **5,106 个词元编号逐个相同**。Nanos 把合并解码速度从 **57.33 提到 64.27 token/s（+12.1%）**。计入等待首字的时间，两次请求合计少等 **19.14 秒**。
 
-[查看 r91 配置与分项计时](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1) · [查看 r89 单词元实验](evidence/windows/README.zh.md)
+[查看 r91 配置与分项计时](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)　[查看 r89 单词元实验](evidence/windows/README.zh.md)
 
 ## 在手机上跑 20B，内存能省到哪一步？
 
@@ -54,7 +54,7 @@ Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一
 
 **给工具调用留下三个恢复点。** 手机上的 GPT-OSS 引擎可在固定指令、用户问题和稳定的工具历史之后分别保存状态。中途取消后，即使最后一段作废，早先的计算仍能用。一次实测中，下一轮 **437 个输入词元中复用了 421 个**。[看恢复记录](evidence/devices.md#checkpoints)
 
-## 阅读蜂群 · 实验性
+## 阅读蜂群　实验性
 
 两项任务都叫 `refresh`，其中一项先报告成功，后来却超时了。让手机读一份长日志，它能找出两项任务各自的结局吗？
 
@@ -71,9 +71,11 @@ Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一
 
 Windows 个人和企业内部使用免费，可用于商业工作。[使用许可](windows/LICENSE-WINDOWS.md)　[旧版许可补充包](windows/README.md)
 
-**[Windows x64 · r91 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)**　完整解压 ZIP，打开 `Nanos.exe`。接通电源，在「设置 → 推理与输出 → 高级设置」中开启 CUDA 专家加速。对于带兼容预测层的模型，将「多词元预测」设为「自动」，Nanos 会根据当前输入选择通用、结构化数据或中文模式。模型详情显示提议和接受的词元数。[硬件条件与配置](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)
+**[Windows x64 1.0](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100)**　完整解压 ZIP，运行 `Nanos.exe`。在模型中心添加 API 或本地模型，选择聊天或工作。「设置 → 配置」可以检查和安装工作区工具。压缩包未签名，请核对 SHA-256。
 
-**[Android · r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)**　安装 APK。在兼容的 ARM64 手机上，可以从模型中心下载 GPT-OSS-20B，直接在手机上使用。
+[上手与升级](windows/START.md)　[隐私](windows/PRIVACY.md)　[更新记录](CHANGELOG.md)
+
+**[Android　r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)**　安装 APK。在兼容的 ARM64 手机上，可以从模型中心下载 GPT-OSS-20B，直接在手机上使用。
 
 两端均可在**设置 → 外观与动效**切换语言。
 

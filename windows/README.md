@@ -1,5 +1,7 @@
 # Windows 使用许可与声明 / Windows licenses and notices
 
+[Windows 1.0](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100)　[安装与升级 / Installation](START.md)　[隐私 / Privacy](PRIVACY.md)　[第三方声明 / Notices](THIRD_PARTY.md)
+
 [Windows 应用使用许可 / Application license](LICENSE-WINDOWS.md)
 
 个人和企业内部使用免费。已安装旧版的用户可以下载对应的声明包，解压至原来的 Nanos 目录上一级，合并同名目录并更新说明文件。保留程序目录中原有的许可和 Java 源码。每份补充包只含文档，不会启动程序或改动用户数据。

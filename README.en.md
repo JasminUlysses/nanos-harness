@@ -1,10 +1,10 @@
 <h1 align="center"><img src="assets/nanos.png" width="44" height="44" align="center" alt=""> Nanos Harness</h1>
 
-<p align="center"><strong>Run GPT-OSS-20B on a phone and Qwen4-35B-A3B on a 16 GB laptop.</strong></p>
+<p align="center"><strong>Two cursors on one Windows desktop. Local models on the hardware you own.</strong></p>
 <p align="center">Created by <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a></p>
-<p align="center"><a href="README.md">中文</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1">Windows r91</a> · <a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a> · <a href="https://zenodo.org/records/25172886">Technical report 1.2</a> · <a href="evidence/devices.md">Device trials</a> · <a href="evidence/README.md">Methods</a> · <a href="evidence/recompute.py">Analysis script</a></p>
+<p align="center"><a href="README.md">中文</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100">Windows 1.0</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a>　<a href="https://zenodo.org/records/25172886">Technical report 1.2</a>　<a href="evidence/devices.md">Device trials</a>　<a href="evidence/README.md">Methods</a>　<a href="evidence/recompute.py">Analysis script</a></p>
 
-Nanos is a local AI assistant for Windows and Android. Give it a workspace to investigate logs, check source passages or draft edits for review. With local model weights and files, inference needs no third-party API.
+Open a workspace and ask Nanos to check a report, edit files or use a desktop application. Choose an API or run a model locally. On supported windows, the agent can work in the background without moving your mouse.
 
 <p align="center"><img src="assets/windows-en.png" width="74%" alt="Windows new conversation screen"> <img src="assets/android-en.png" width="21%" alt="Android new conversation screen"></p>
 
@@ -22,13 +22,13 @@ We asked Qwen4 to generate a forest survey, an office inventory and a timetable 
 
 | r91 workload | Output | Decode rate |
 |---|---|---:|
-| Engine · Long JSON | 5 complete responses, 12,854 tokens | **65.48 tokens/s** |
-| Engine · GSM8K math | 39 correct on the first 40 problems, 10,512 tokens | **41.64 tokens/s** |
-| Windows app · Forest survey | 120 records, 2,890 tokens | **62.45 tokens/s** |
+| Engine　Long JSON | 5 complete responses, 12,854 tokens | **65.48 tokens/s** |
+| Engine　GSM8K math | 39 correct on the first 40 problems, 10,512 tokens | **41.64 tokens/s** |
+| Windows app　Forest survey | 120 records, 2,890 tokens | **62.45 tokens/s** |
 
 **How much faster was Nanos with the same prediction settings?** We enabled multi-token prediction in both upstream tandem.cpp v0.6.1 and Nanos, then ran the forest and inventory prompts in the same order with matching settings. **All 5,106 output token IDs matched.** Pooled decoding rose from **57.33 to 64.27 tokens/s (+12.1%)**. Including the wait for the first token, the two requests finished **19.14 seconds sooner** in total.
 
-[See the r91 setup and timings](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1) · [Read the r89 single-token study](evidence/windows/README.md)
+[See the r91 setup and timings](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)　[Read the r89 single-token study](evidence/windows/README.md)
 
 ## How little memory can a phone use to run a 20B model?
 
@@ -71,9 +71,11 @@ In a Gemini Nano trial on a Pixel 10 Pro, the swarm identified **A7's timeout an
 
 Windows is free for personal and internal business use, including commercial work. [License](windows/LICENSE-WINDOWS.md) and [notices for earlier versions](windows/README.md).
 
-**[Windows x64 · r91 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)** Extract the entire ZIP and run `Nanos.exe`. Plug in the laptop and enable **CUDA expert acceleration** under **Settings → Inference & output → Advanced**. For models with a compatible prediction head, set **Multi-token prediction** to **Auto**. Nanos chooses General, Structured data or Chinese for each prompt. Model details show how many proposed tokens the main model accepted. [Hardware and setup](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.91-preview.1)
+**[Windows x64 1.0](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100)**　Extract the ZIP and launch `Nanos.exe`. Select Chat or Work. In Settings, open Configuration to check or install workspace tools. The archive is unsigned. Verify SHA-256 before launching.
 
-**[Android · r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)** Install the APK. On a compatible ARM64 phone, download GPT-OSS-20B from Model Center to work locally.
+[Setup and upgrade](windows/START.md)　[Privacy](windows/PRIVACY.md)　[Release notes](CHANGELOG.md)
+
+**[Android　r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)** Install the APK. On a compatible ARM64 phone, download GPT-OSS-20B from Model Center to work locally.
 
 On either platform, switch languages under **Settings → Appearance & motion**.
 
