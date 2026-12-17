@@ -1,3 +1,17 @@
+# Nanos Harness 1.0.1 for Windows
+
+[Windows x64](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.101)
+
+- Nanos now keeps earlier tool results when you continue after attaching a file, provided the permissions and destination still match. The context breakdown reflects the reported input total.
+- Malformed DeepSeek tool calls no longer appear as raw markup in replies. Nanos asks the model to correct the response.
+- Fixed a false takeover alert when Nanos moved the pointer at the end of the mouse handoff countdown.
+- Improved cursor motion on high refresh rate displays and made edge lighting more even. In supported fields, the cursor moves into place and follows the text as a caret. Reduce motion skips the animation.
+
+- 修复了添加附件后继续对话时可能丢失先前工具结果的问题。历史结果仍按权限和发送目标隔离。上下文用量的分项估算已校正。
+- 修复了 DeepSeek 偶尔把工具调用标记显示在回复里的问题。格式异常时，Nanos 会请模型重新给出有效回复。
+- 修复了鼠标借用倒计时结束时，Nanos 把自己的移动误判为用户接管的问题。
+- 改善高刷新率屏幕上的光标流畅度和边缘光效。在支持的输入框中，光标会先到达输入位置，再变成插入符并跟随文字。开启「减少动态效果」可跳过动画。
+
 # Nanos Harness 1.0
 
 Windows x64. Android remains on the r88 preview.

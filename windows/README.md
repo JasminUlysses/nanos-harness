@@ -1,6 +1,6 @@
 # Windows 使用许可与声明 / Windows licenses and notices
 
-[Windows 1.0](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100)　[安装与升级 / Installation](START.md)　[隐私 / Privacy](PRIVACY.md)　[第三方声明 / Notices](THIRD_PARTY.md)
+[Windows 1.0.1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.101)　[安装与升级 / Installation](START.md)　[隐私 / Privacy](PRIVACY.md)　[第三方声明 / Notices](THIRD_PARTY.md)
 
 [Windows 应用使用许可 / Application license](LICENSE-WINDOWS.md)
 

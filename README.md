@@ -2,7 +2,7 @@
 
 <p align="center"><strong>一个桌面，两个光标。你用电脑，AI 在另一个窗口工作。</strong></p>
 <p align="center">项目作者 <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a></p>
-<p align="center"><a href="README.en.md">English</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100">Windows 1.0</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a>　<a href="https://zenodo.org/records/25172886">英文技术报告 1.2</a>　<a href="evidence/devices.md">双端实测</a>　<a href="evidence/README.md">实验方法</a>　<a href="evidence/recompute.py">复算脚本</a></p>
+<p align="center"><a href="README.en.md">English</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.101">Windows 1.0.1</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a>　<a href="https://zenodo.org/records/25172886">英文技术报告 1.2</a>　<a href="evidence/devices.md">双端实测</a>　<a href="evidence/README.md">实验方法</a>　<a href="evidence/recompute.py">复算脚本</a></p>
 
 把项目交给 Nanos，核对资料、修改文件、操作应用。选用本机模型时，推理无需第三方 API。遇到支持后台操作的窗口，你可以继续使用自己的鼠标。
 
@@ -71,7 +71,7 @@ Pixel 10 Pro 从本机闪存读取 **11.28 GiB** 的 GPT-OSS-20B 权重。同一
 
 Windows 个人和企业内部使用免费，可用于商业工作。[使用许可](windows/LICENSE-WINDOWS.md)　[旧版许可补充包](windows/README.md)
 
-**[Windows x64 1.0](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100)**　完整解压 ZIP，运行 `Nanos.exe`。在模型中心添加 API 或本地模型，选择聊天或工作。「设置 → 配置」可以检查和安装工作区工具。压缩包未签名，请核对 SHA-256。
+**[Windows x64 1.0.1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.101)**　完整解压 ZIP，运行 `Nanos.exe`。在模型中心添加 API 或本地模型，选择聊天或工作。「设置 → 配置」可以检查和安装工作区工具。压缩包未签名，请核对 SHA-256。
 
 [上手与升级](windows/START.md)　[隐私](windows/PRIVACY.md)　[更新记录](CHANGELOG.md)
 

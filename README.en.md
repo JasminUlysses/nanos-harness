@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Two cursors on one Windows desktop. Local models on the hardware you own.</strong></p>
 <p align="center">Created by <a href="https://github.com/JasminUlysses"><strong>JasminUlysses</strong></a></p>
-<p align="center"><a href="README.md">中文</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100">Windows 1.0</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a>　<a href="https://zenodo.org/records/25172886">Technical report 1.2</a>　<a href="evidence/devices.md">Device trials</a>　<a href="evidence/README.md">Methods</a>　<a href="evidence/recompute.py">Analysis script</a></p>
+<p align="center"><a href="README.md">中文</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.101">Windows 1.0.1</a>　<a href="https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1">Android r88</a>　<a href="https://zenodo.org/records/25172886">Technical report 1.2</a>　<a href="evidence/devices.md">Device trials</a>　<a href="evidence/README.md">Methods</a>　<a href="evidence/recompute.py">Analysis script</a></p>
 
 Open a workspace and ask Nanos to check a report, edit files or use a desktop application. Choose an API or run a model locally. On supported windows, the agent can work in the background without moving your mouse.
 
@@ -71,7 +71,7 @@ In a Gemini Nano trial on a Pixel 10 Pro, the swarm identified **A7's timeout an
 
 Windows is free for personal and internal business use, including commercial work. [License](windows/LICENSE-WINDOWS.md) and [notices for earlier versions](windows/README.md).
 
-**[Windows x64 1.0](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100)**　Extract the ZIP and launch `Nanos.exe`. Select Chat or Work. In Settings, open Configuration to check or install workspace tools. The archive is unsigned. Verify SHA-256 before launching.
+**[Windows x64 1.0.1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.101)**　Extract the ZIP and launch `Nanos.exe`. Select Chat or Work. In Settings, open Configuration to check or install workspace tools. The archive is unsigned. Verify SHA-256 before launching.
 
 [Setup and upgrade](windows/START.md)　[Privacy](windows/PRIVACY.md)　[Release notes](CHANGELOG.md)
 

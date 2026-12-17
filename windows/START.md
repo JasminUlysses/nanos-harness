@@ -1,8 +1,8 @@
-# Nanos Harness 1.0 for Windows
+# Nanos Harness 1.0.1 for Windows
 
 ## 快速开始
 
-1. 从 [Windows 下载页](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.100) 下载 x64 ZIP 和 SHA256SUMS.txt。此包未签名。核对后完整解压，打开 Nanos.exe。
+1. 从 [Windows 下载页](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.101) 下载 x64 ZIP 和 SHA256SUMS.txt。此包未签名。核对后完整解压，打开 Nanos.exe。
 2. 在模型中心添加服务商或导入 GGUF。分片模型请把所有分片放在一起，选择第一片。模型权重单独获取。
 3. 新对话选择聊天或工作。发出首条消息后类型固定。访问项目文件、调用插件或操作桌面时选工作。
 4. 在设置的配置页安装工作区工具，或首次使用时自动准备。展开安装选项可选目录、切换官方源与镜像、诊断或重装。离线安装可用同版本已安装机器工具目录中的 downloads 和 cache 两个文件夹。无需复制用户资料。
@@ -43,7 +43,7 @@ The model picker shows balances for supported official DeepSeek and OpenRouter a
 
 Right-click a prompt to return to its draft or a reply to keep that turn. Restore the chat, files or both. The original chat remains available. Undo before sending another message. File rollback covers verified local file edits and creations. Conflicting edits are protected. Commands, plugins, remote work and desktop actions stay in effect.
 
-Download the unsigned Windows x64 ZIP and SHA256SUMS.txt. Compare the digest, extract the complete folder and run Nanos.exe. Pick an API provider or import the first GGUF shard with its siblings present. Choose Chat or Work before the first message. Work supports files, plugins and Computer Use.
+Download the [unsigned Windows x64 ZIP](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.101) and SHA256SUMS.txt. Compare the digest, extract the complete folder and run Nanos.exe. Pick an API provider or import the first GGUF shard with its siblings present. Choose Chat or Work before the first message. Work supports files, plugins and Computer Use.
 
 [Configuration](../assets/tools-en.png)
 
