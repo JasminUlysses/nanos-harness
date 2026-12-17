@@ -6,7 +6,9 @@
 
 把项目交给 Nanos，核对资料、修改文件、操作应用。选用本机模型时，推理无需第三方 API。遇到支持后台操作的窗口，你可以继续使用自己的鼠标。
 
-<p align="center"><img src="assets/windows.png" width="74%" alt="Windows 新对话界面"> <img src="assets/android.png" width="21%" alt="Android 新对话界面"></p>
+https://github.com/user-attachments/assets/9f9fc8ca-c116-478f-b49f-ee171c07ced4
+
+<p align="center"><a href="https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.101/Nanos-Harness-1.0-Film-1080p.mp4">下载原画质宣传片</a>　1080p 60 fps　76 秒</p>
 
 ## 一个桌面，两个光标
 
@@ -78,6 +80,8 @@ Windows 个人和企业内部使用免费，可用于商业工作。[使用许�
 **[Android　r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)**　安装 APK。在兼容的 ARM64 手机上，可以从模型中心下载 GPT-OSS-20B，直接在手机上使用。
 
 两端均可在**设置 → 外观与动效**切换语言。
+
+<p align="center"><img src="assets/windows.png" width="74%" alt="Windows 新对话界面"> <img src="assets/android.png" width="21%" alt="Android 新对话界面"></p>
 
 模型权重另行获取。借用电脑时，获准内容会发给配对设备。使用外部 API 时，服务商会收到相应输入。发送上下文可能包含历史、附件和工具结果。下载、搜索和联网工具也会访问网络。
 

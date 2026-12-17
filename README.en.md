@@ -6,7 +6,9 @@
 
 Open a workspace and ask Nanos to check a report, edit files or use a desktop application. Choose an API or run a model locally. On supported windows, the agent can work in the background without moving your mouse.
 
-<p align="center"><img src="assets/windows-en.png" width="74%" alt="Windows new conversation screen"> <img src="assets/android-en.png" width="21%" alt="Android new conversation screen"></p>
+https://github.com/user-attachments/assets/9f9fc8ca-c116-478f-b49f-ee171c07ced4
+
+<p align="center"><a href="https://github.com/JasminUlysses/nanos-harness/releases/download/v1.0.101/Nanos-Harness-1.0-Film-1080p.mp4">Download the original film</a>　1080p 60 fps　76 seconds</p>
 
 ## One desktop, two cursors
 
@@ -78,6 +80,8 @@ Windows is free for personal and internal business use, including commercial wor
 **[Android　r88 Preview 1](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.88-preview.1)** Install the APK. On a compatible ARM64 phone, download GPT-OSS-20B from Model Center to work locally.
 
 On either platform, switch languages under **Settings → Appearance & motion**.
+
+<p align="center"><img src="assets/windows-en.png" width="74%" alt="Windows new conversation screen"> <img src="assets/android-en.png" width="21%" alt="Android new conversation screen"></p>
 
 Model weights are separate downloads. Borrowing a model sends authorized content to the paired host. External APIs receive the inputs routed to them. Shared context can include history, attachments and tool results. Downloads, search and online tools may also use the network.
 
