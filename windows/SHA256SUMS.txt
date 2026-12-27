@@ -1,3 +1,4 @@
+d5cfeea24d8b863876ae8e82b79b1a3134644c1398ffd25610b33922a385bba8  Nanos-Harness-1.1.0-Windows-x64.zip
 2f7687e6c15131241c56dde77b36a389902380ee1cb304a0fb17b7ea9bf75522  Nanos-Harness-1.0.1-Windows-x64.zip
 3a211ac39161f14593af936a5d2676cf411fd1c0dbd7207128bc5cf8e1cb32d5  Nanos-Harness-1.0-Windows-x64.zip
 a0d26ba83b35daa964739ead2f8c6ed3d1fcdde88d9e456211ec87c890f0181e  Nanos-r91-preview.1-Windows-x64-notices.1.zip

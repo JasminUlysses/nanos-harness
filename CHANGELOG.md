@@ -1,3 +1,7 @@
+# Nanos Harness 1.1.0 for Windows
+
+[更新说明与下载 / Release notes and downloads](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.1.0)
+
 # Nanos Harness 1.0.1 for Windows
 
 [Windows x64](https://github.com/JasminUlysses/nanos-harness/releases/tag/v1.0.101)
